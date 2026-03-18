@@ -38,4 +38,7 @@ public class GestorFidness {
         }
         throw new CredencialesInvalidasException("El usuario o la contraseña son incorrectos.");
     }
+    public List<Ejercicio> getCatalogoEjercicios() {
+        return catalogoEjercicios;
+    }
 }
