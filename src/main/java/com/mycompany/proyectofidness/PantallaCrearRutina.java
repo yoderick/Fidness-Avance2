@@ -106,9 +106,11 @@ private Usuario usuarioActual;
 
         btnVolver.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
         btnVolver.setText("Volver al Menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         btnExportar.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
         btnExportar.setText("Exportar a txt");
+        btnExportar.addActionListener(this::btnExportarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -266,6 +268,52 @@ private Usuario usuarioActual;
     private void cmbEjerciciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEjerciciosActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbEjerciciosActionPerformed
+
+    private void btnExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportarActionPerformed
+        String nombreRutina = txtNombreRutina.getText();
+        
+     
+        if (nombreRutina.isEmpty() || rutinaTemporal.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Debe ponerle un nombre y agregar ejercicios antes de exportar.");
+            return;
+        }
+
+        try {
+           
+            java.io.FileWriter writer = new java.io.FileWriter(nombreRutina + ".txt");
+            
+            writer.write("=== RUTINA DE ENTRENAMIENTO: " + nombreRutina.toUpperCase() + " ===\n");
+            writer.write("Cliente: " + usuarioActual.getNombreCompleto() + "\n");
+            writer.write("Fecha: " + java.time.LocalDate.now() + "\n");
+            writer.write("--------------------------------------------------\n");
+            
+       
+            for (DetalleRutina detalle : rutinaTemporal) {
+                writer.write("- Ejercicio: " + detalle.getEjercicio().getNombre() + "\n");
+                writer.write("  Tipo: " + detalle.getEjercicio().getTipoMuscular() + "\n");
+                writer.write("  Series: " + detalle.getCantidadSets() + " | Repeticiones: " + detalle.getRepeticiones() + "\n\n");
+            }
+            
+            writer.write("--------------------------------------------------\n");
+            writer.write("¡A entrenar duro!\n");
+            
+            writer.close(); 
+            
+            javax.swing.JOptionPane.showMessageDialog(this, "¡Rutina exportada exitosamente como " + nombreRutina + ".txt!");
+            
+        } catch (java.io.IOException ex) {
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Error al crear el archivo: " + ex.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnExportarActionPerformed
+
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+    
+    PantallaMenuPrincipal menu = new PantallaMenuPrincipal(usuarioActual, gestor);
+    menu.setVisible(true);
+
+    this.dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
 
     /**
      * @param args the command line arguments

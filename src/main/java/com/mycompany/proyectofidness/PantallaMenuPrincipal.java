@@ -60,6 +60,7 @@ private Usuario usuarioActual;
 
         jButton3.setFont(new java.awt.Font("Ebrima", 1, 14)); // NOI18N
         jButton3.setText("Mis Rutinas");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jButton4.setFont(new java.awt.Font("Ebrima", 1, 12)); // NOI18N
         jButton4.setText("Cerrar Sesión");
@@ -114,6 +115,10 @@ private Usuario usuarioActual;
     catalogo.setVisible(true);
     this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments

@@ -1,0 +1,14 @@
+=== RUTINA DE ENTRENAMIENTO: MIERCOLES ===
+Cliente: Yoderick Román
+Fecha: 2026-03-18
+--------------------------------------------------
+- Ejercicio: Curl de bíceps
+  Tipo: Brazo
+  Series: 1 | Repeticiones: 3
+
+- Ejercicio: Sentadilla
+  Tipo: Pierna
+  Series: 3 | Repeticiones: 4
+
+--------------------------------------------------
+¡A entrenar duro!
